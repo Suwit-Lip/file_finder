@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings — File Finder</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="settings">
+<div class="app">
+  <aside id="sidebar"></aside>
+  <div class="main">
+    <header id="topbar"></header>
+    <main class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Settings</h1>
+          <p class="page-subtitle">ตั้งค่า extensions, tags, และ exclude paths</p>
+        </div>
+      </div>
+
+      <div class="settings-layout">
+        <nav class="settings-nav">
+          <a href="#extensions" class="active" onclick="showSection('extensions',this)">Extensions</a>
+          <a href="#tags" onclick="showSection('tags',this)">Pre-defined Tags</a>
+          <a href="#exclude" onclick="showSection('exclude',this)">Exclude Paths</a>
+          <a href="#limits" onclick="showSection('limits',this)">Parser Limits</a>
+        </nav>
+
+        <div class="panel">
+          <!-- Extensions -->
+          <div id="sec-extensions">
+            <div class="panel-header"><span class="panel-title">Extensions</span></div>
+            <div class="panel-body">
+              <div class="kv-row">
+                <div><div class="kv-label">Active Extensions</div><div class="kv-desc">ไฟล์นามสกุลที่จะถูก index</div></div>
+                <div>
+                  <div id="ext-chips"></div>
+                  <div class="add-row">
+                    <input type="text" id="ext-input" placeholder="เช่น docx" style="width:140px">
+                    <button class="btn" onclick="addExt()"><span>${Icons ? Icons.plus : '+'}</span> Add</button>
+                  </div>
+                  <div class="callout" style="margin-top:12px">
+                    <span class="icon">⚠️</span>
+                    <span><strong>.doc</strong> และ PDF แบบ scan/image จะถูก index แต่จะได้รับ tag <strong>"อ่านไม่ได้"</strong> อัตโนมัติ</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tags -->
+          <div id="sec-tags" style="display:none">
+            <div class="panel-header"><span class="panel-title">Pre-defined Tags</span></div>
+            <div class="panel-body">
+              <div class="kv-row">
+                <div><div class="kv-label">Tags</div><div class="kv-desc">Tag ที่จะ suggest เมื่อ tag ไฟล์</div></div>
+                <div>
+                  <div id="tag-chips"></div>
+                  <div class="add-row">
+                    <input type="text" id="tag-input" placeholder="ชื่อ tag ใหม่" style="width:160px">
+                    <button class="btn" onclick="addTag()"><span>+</span> Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exclude Paths -->
+          <div id="sec-exclude" style="display:none">
+            <div class="panel-header"><span class="panel-title">Exclude Paths</span></div>
+            <div class="panel-body">
+              <div class="kv-row">
+                <div><div class="kv-label">Excluded</div><div class="kv-desc">โฟลเดอร์ที่จะไม่ถูก scan</div></div>
+                <div id="exclude-list"></div>
+              </div>
+              <div class="add-row" style="margin-top:8px">
+                <input type="text" id="exclude-input" placeholder="C:\Users\..." style="flex:1">
+                <button class="btn" onclick="addExclude()">+ Add Path</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Parser Limits -->
+          <div id="sec-limits" style="display:none">
+            <div class="panel-header"><span class="panel-title">Parser Limits</span></div>
+            <div class="panel-body">
+              <div class="kv-row">
+                <div><div class="kv-label">Text extraction limit</div><div class="kv-desc">ตัดข้อความที่ extract หากเกิน</div></div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <input type="number" class="num-input" id="text-limit" min="50" max="5000">
+                  <span style="color:var(--fg-muted);font-size:12.5px">KB / file</span>
+                </div>
+              </div>
+              <div class="kv-row">
+                <div><div class="kv-label">PDF scan threshold</div><div class="kv-desc">ถ้า extract ข้อความได้น้อยกว่านี้ถือว่า scan</div></div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <input type="number" class="num-input" id="pdf-threshold" min="10" max="500">
+                  <span style="color:var(--fg-muted);font-size:12.5px">chars</span>
+                </div>
+              </div>
+              <div class="kv-row">
+                <div><div class="kv-label">App path</div><div class="kv-desc">Path ของแอปนี้ (locked, ถูก exclude เสมอ)</div></div>
+                <div><span class="code-badge" id="app-path-display">—</span></div>
+              </div>
+              <div style="margin-top:14px">
+                <button class="btn primary" onclick="saveLimits()">Save limits</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/js/icons.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/settings.js"></script>
+</body>
+</html>

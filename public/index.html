@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — File Finder</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="dashboard">
+<div class="app">
+  <aside id="sidebar"></aside>
+  <div class="main">
+    <header id="topbar"></header>
+    <main class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Dashboard</h1>
+          <p class="page-subtitle">ภาพรวมไฟล์ที่ index ไว้ทั้งหมด · อัปเดต <span class="mono" id="updated-at" style="font-size:11.5px">—</span></p>
+        </div>
+        <div class="page-actions">
+          <button class="btn" onclick="exportReport()"><span id="i-export"></span> Export report</button>
+          <button class="btn primary" onclick="window.location.href='/sync.html'"><span id="i-sync"></span> Run sync</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-label">Total Files</div>
+          <div class="stat-value" id="s-files">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Drives Indexed</div>
+          <div class="stat-value" id="s-drives">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Total Size</div>
+          <div><span class="stat-value" id="s-size">—</span><span class="stat-unit" id="s-size-unit"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Unreadable</div>
+          <div class="stat-value" id="s-unreadable" style="color:var(--amber)">—</div>
+          <div class="stat-delta warn" id="s-unreadable-pct"></div>
+        </div>
+      </div>
+
+      <!-- Charts row -->
+      <div class="charts-grid">
+        <!-- Bar chart -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Files by Drive</span>
+            <span class="panel-subtitle">click to drill down</span>
+          </div>
+          <div class="bar-chart" id="bar-chart"></div>
+        </div>
+        <!-- Donut chart -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title" id="donut-title">Extension breakdown</span>
+          </div>
+          <div class="donut-wrap">
+            <div>
+              <svg id="donut-svg" width="120" height="120" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="48" fill="none" stroke="var(--bg-soft)" stroke-width="22"/>
+                <text x="60" y="60" text-anchor="middle" dominant-baseline="middle"
+                  style="font-family:'IBM Plex Mono',monospace;font-size:11px;fill:var(--fg-faint)" id="donut-center">
+                  Select drive
+                </text>
+              </svg>
+            </div>
+            <div class="donut-legend" id="donut-legend">
+              <div style="color:var(--fg-faint);font-size:11.5px">คลิกที่ bar ด้านซ้าย</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drive summary table -->
+      <div class="table-wrap">
+        <div class="panel-header"><span class="panel-title">Drive Summary</span></div>
+        <table class="dt" id="drive-table">
+          <thead>
+            <tr>
+              <th>Drive</th>
+              <th>Files</th>
+              <th>Size</th>
+              <th>Readable %</th>
+              <th>Last Indexed</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="drive-tbody">
+            <tr><td colspan="6" class="empty">กำลังโหลด…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/js/icons.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search — File Finder</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="search">
+<div class="app">
+  <aside id="sidebar"></aside>
+  <div class="main">
+    <header id="topbar"></header>
+    <main class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Search</h1>
+          <p class="page-subtitle">ค้นหา keyword ข้ามไฟล์ทั้งหมด</p>
+        </div>
+      </div>
+
+      <!-- Search panel -->
+      <div class="search-panel">
+        <div class="search-big">
+          <input type="text" id="q-input" placeholder="ค้นหา… เช่น ชำระเงิน หรือ invoice" autocomplete="off">
+          <button class="btn primary" onclick="doSearch()" id="btn-search">Search</button>
+        </div>
+        <div class="mode-pills">
+          <div class="mode-pill active" data-mode="all" onclick="setMode('all',this)">
+            All <span class="mode-pill-hint mono" style="opacity:.5;font-size:10.5px">filename+content+tag</span>
+          </div>
+          <div class="mode-pill" data-mode="filename" onclick="setMode('filename',this)">
+            Filename <span class="mono" style="opacity:.5;font-size:10.5px">เร็วที่สุด</span>
+          </div>
+          <div class="mode-pill" data-mode="content" onclick="setMode('content',this)">
+            Content <span class="mono" style="opacity:.5;font-size:10.5px">ช้ากว่า</span>
+          </div>
+          <div class="mode-pill" data-mode="tag" onclick="setMode('tag',this)">
+            Tag <span class="mono" style="opacity:.5;font-size:10.5px">เร็ว</span>
+          </div>
+        </div>
+        <div class="search-filters">
+          <select class="sel" id="f-drive"><option value="">All drives</option></select>
+          <select class="sel" id="f-ext"><option value="">All types</option></select>
+          <div style="flex:1"></div>
+          <button class="btn" id="btn-export" onclick="exportCsv()" style="display:none">
+            <span id="i-export"></span> Export CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="panel" id="results-panel" style="display:none">
+        <div class="panel-header">
+          <span class="panel-title" id="results-header">Results</span>
+          <span class="mono" style="font-size:11px;color:var(--fg-faint)" id="results-meta"></span>
+        </div>
+        <div id="results-body"></div>
+      </div>
+    </main>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/js/icons.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/search.js"></script>
+</body>
+</html>

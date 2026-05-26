@@ -1,0 +1,16 @@
+{
+  "name": "file-finder",
+  "version": "0.1.0",
+  "description": "Local offline file indexer and search",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.0",
+    "better-sqlite3": "^9.0.0",
+    "mammoth": "^1.6.0",
+    "xlsx": "^0.18.0",
+    "pdf-parse": "^1.1.1"
+  }
+}

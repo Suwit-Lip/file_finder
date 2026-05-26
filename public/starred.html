@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starred — File Finder</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="starred">
+<div class="app">
+  <aside id="sidebar"></aside>
+  <div class="main">
+    <header id="topbar"></header>
+    <main class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">⭐ Starred</h1>
+          <p class="page-subtitle">ไฟล์ที่ bookmark ไว้</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn" onclick="exportCsv()"><span id="i-export"></span> Export CSV</button>
+        </div>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <input type="text" id="q-input" placeholder="ค้นหาชื่อไฟล์…" oninput="onFilter()">
+          <span class="kbd-hint">⌘F</span>
+        </div>
+        <select class="sel" id="f-drive" onchange="onFilter()"><option value="">All drives</option></select>
+        <select class="sel" id="f-ext" onchange="onFilter()"><option value="">All types</option></select>
+        <select class="sel" id="f-tag" onchange="onFilter()"><option value="">All tags</option></select>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrap">
+        <table class="dt" id="files-table">
+          <thead>
+            <tr>
+              <th style="width:32px"></th>
+              <th onclick="setSort('filename')">ชื่อไฟล์ <span class="sort-icon"></span></th>
+              <th>Path</th>
+              <th onclick="setSort('ext')">Ext <span class="sort-icon"></span></th>
+              <th onclick="setSort('drive')">Drive <span class="sort-icon"></span></th>
+              <th onclick="setSort('size_kb')" style="text-align:right">Size <span class="sort-icon"></span></th>
+              <th onclick="setSort('modified_at')">Modified <span class="sort-icon"></span></th>
+              <th>Tags</th>
+              <th>Note</th>
+              <th style="width:60px">Status</th>
+              <th style="width:32px"></th>
+            </tr>
+          </thead>
+          <tbody id="files-tbody">
+            <tr><td colspan="11" class="empty">กำลังโหลด…</td></tr>
+          </tbody>
+        </table>
+        <div class="pagination">
+          <span class="mono" id="page-info" style="font-size:11.5px;color:var(--fg-muted)">—</span>
+          <div class="pagination-btns">
+            <button class="btn" onclick="goPage(-1)" id="btn-prev">← Prev</button>
+            <button class="btn" onclick="goPage(1)" id="btn-next">Next →</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/js/icons.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/files.js"></script>
+</body>
+</html>

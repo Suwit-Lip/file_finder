@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sync — File Finder</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="sync">
+<div class="app">
+  <aside id="sidebar"></aside>
+  <div class="main">
+    <header id="topbar"></header>
+    <main class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Sync / Index</h1>
+          <p class="page-subtitle">สแกนและ index ไฟล์เอกสาร</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn danger" id="btn-cancel" onclick="cancelSync()" style="display:none">
+            <span id="i-stop"></span> Cancel
+          </button>
+          <button class="btn primary" id="btn-start" onclick="startSync()">
+            <span id="i-play"></span> Start Sync
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress panel -->
+      <div class="panel" id="progress-panel" style="margin-bottom:14px;display:none">
+        <div class="panel-header" style="justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="pill" id="status-pill"><span class="dot"></span><span id="status-text">Idle</span></span>
+            <span id="sync-label" class="mono" style="font-size:11.5px;color:var(--fg-muted)"></span>
+          </div>
+          <span class="mono" style="font-size:11px;color:var(--fg-faint)" id="elapsed-text"></span>
+        </div>
+        <div class="panel-body" style="padding:12px 14px">
+          <div class="sync-progress-bar">
+            <div class="sync-progress-fill" id="progress-fill" style="width:0%"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--fg-faint);margin-top:4px">
+            <span id="prog-text">0 / 0</span>
+          </div>
+          <div class="sync-stats" style="margin-top:0">
+            <div class="sync-stat added"><div class="label">Added</div><div class="value" id="s-added">0</div></div>
+            <div class="sync-stat updated"><div class="label">Updated</div><div class="value" id="s-updated">0</div></div>
+            <div class="sync-stat skipped"><div class="label">Skipped</div><div class="value" id="s-skipped">0</div></div>
+            <div class="sync-stat errors"><div class="label">Errors</div><div class="value" id="s-errors">0</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main sync grid -->
+      <div class="sync-grid">
+        <!-- Log viewer -->
+        <div>
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Live Log</span></div>
+            <div class="log-viewer" id="log-viewer">
+              <div class="log-line skip"><span class="ts">[--:--:--]</span> <span class="ltag">[INFO]</span> Waiting to start…</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <!-- Target panel -->
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Target</span></div>
+            <div class="panel-body" style="padding:12px 14px">
+              <div style="margin-bottom:8px;font-size:12.5px;color:var(--fg-muted)">Drive หรือ Folder ที่จะ index</div>
+              <div style="display:flex;gap:6px">
+                <input type="text" id="target-path" class="mono" placeholder="เช่น D:\ หรือ D:\Projects"
+                  style="flex:1;height:28px;padding:0 10px;border:1px solid var(--border-strong);border-radius:var(--radius);font-size:12.5px;outline:none;background:var(--bg)">
+              </div>
+              <div id="target-info" style="margin-top:10px;font-size:11.5px;color:var(--fg-faint);line-height:1.8"></div>
+            </div>
+          </div>
+
+          <!-- Mode panel -->
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Mode</span></div>
+            <div class="panel-body" style="padding:12px 14px">
+              <div class="mode-card active" id="mode-smart" onclick="setMode('smart')">
+                <div class="radio-circle"></div>
+                <div>
+                  <h4>Smart Sync <span class="recommended-badge">แนะนำ</span></h4>
+                  <p>อัปเดตเฉพาะไฟล์ที่เปลี่ยนแปลง ข้ามไฟล์ที่ไม่เปลี่ยน</p>
+                </div>
+              </div>
+              <div class="mode-card" id="mode-full" onclick="setMode('full')">
+                <div class="radio-circle"></div>
+                <div>
+                  <h4>Full Index</h4>
+                  <p>ลบ index เก่าและสร้างใหม่ทั้งหมด</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/js/icons.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/sync.js"></script>
+</body>
+</html>
